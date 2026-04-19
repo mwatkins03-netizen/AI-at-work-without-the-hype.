@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Working Brief — A Practical Field Guide to AI at Work</title>
+<meta name="description" content="A practical, colorful field guide to using AI for business efficiency. Deep dives on ChatGPT, Claude, Gemini, Copilot, and Perplexity — plus a no-nonsense guide to AI disclosure." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- DESIGN TOKENS ---------- */
+:root{
+  --ink:#15131F;
+  --cream:#F6EFE0;
+  --cream-2:#EEE4D0;
+  --paper:#FBF6EA;
+  --cobalt:#2A2CE0;
+  --coral:#FF553B;
+  --lime:#C9F161;
+  --lilac:#BFAEFF;
+  --pink:#FF7BB0;
+  --ochre:#F2B63C;
+  --teal:#0FAE94;
+  --rule:rgba(21,19,31,.14);
+  --rule-strong:rgba(21,19,31,.5);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:17px;
+  line-height:1.55;
+  overflow-x:hidden;
+  font-feature-settings:"ss01","ss02";
+}
+
+/* Paper grain overlay */
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:.35;
+  mix-blend-mode:multiply;
+  background-image:
+    radial-gradient(rgba(21,19,31,.04) 1px, transparent 1px),
+    radial-gradient(rgba(21,19,31,.03) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+}
+
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ---------- UTIL ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+.rule{height:1px;background:var(--ink);opacity:.85;border:0}
+.rule-thick{height:3px;background:var(--ink);border:0}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:var(--paper);
+  border-bottom:1px solid var(--ink);
+  backdrop-filter:saturate(140%);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-family:var(--display);
+  font-weight:800;
+  font-style:italic;
+  font-size:26px;
+  font-variation-settings:"opsz" 144, "SOFT" 30;
+  letter-spacing:-.02em;
+  display:flex;align-items:center;gap:10px;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--coral);
+  box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--ink);
+  transform:translateY(-2px);
+}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  position:relative;padding:4px 0;
+}
+.nav-links a:hover{color:var(--cobalt)}
+.nav-links a:hover::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--cobalt);
+}
+.nav-cta{
+  font-family:var(--mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  background:var(--ink);color:var(--cream);
+  padding:10px 16px;border-radius:99px;
+  transition:transform .2s ease;
+}
+.nav-cta:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--coral)}
+@media(max-width:780px){
+  .nav-links{display:none}
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  padding:80px 0 40px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-meta{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  gap:24px;margin-bottom:28px;flex-wrap:wrap;
+}
+.hero-meta .issue{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+}
+.hero h1{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(52px, 11vw, 168px);
+  line-height:.92;
+  letter-spacing:-.035em;
+  font-variation-settings:"opsz" 144, "SOFT" 40;
+  margin-bottom:24px;
+}
+.hero h1 .i1{font-style:italic;color:var(--cobalt);font-weight:500}
+.hero h1 .i2{font-style:italic;color:var(--coral);font-weight:600}
+.hero h1 .u{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:8px}
+.hero-lede{
+  display:grid;grid-template-columns:1.6fr 1fr;gap:48px;
+  padding-top:24px;border-top:1px solid var(--ink);
+}
+.hero-lede p{
+  font-family:var(--display);
+  font-weight:300;
+  font-size:clamp(22px, 2.4vw, 30px);
+  line-height:1.3;
+  letter-spacing:-.01em;
+}
+.hero-lede p em{font-style:italic;color:var(--cobalt)}
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  align-self:end;
+}
+.stat{
+  padding:14px 16px;
+  background:var(--ink);color:var(--cream);
+  border-radius:12px;
+}
+.stat:nth-child(2){background:var(--coral);color:var(--ink)}
+.stat .num{
+  font-family:var(--display);font-size:44px;line-height:1;font-weight:500;
+  font-style:italic;
+}
+.stat .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-top:6px;opacity:.8}
+@media(max-width:780px){
+  .hero-lede{grid-template-columns:1fr;gap:24px}
+  .hero{padding:48px 0 32px}
+}
+
+/* Decorative floating shapes */
+.float-shape{position:absolute;pointer-events:none;z-index:0;opacity:.85}
+.float-1{top:40px;right:-40px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--lilac), transparent 60%);filter:blur(2px)}
+.float-2{bottom:-80px;left:-60px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle at 60% 40%, var(--lime), transparent 65%)}
+
+/* Marquee */
+.marquee{
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--ink);color:var(--cream);
+  overflow:hidden;white-space:nowrap;
+  padding:14px 0;
+}
+.marquee-track{
+  display:inline-flex;gap:40px;
+  animation:scroll 40s linear infinite;
+  font-family:var(--display);font-style:italic;font-size:22px;font-weight:400;
+}
+.marquee-track span{padding-right:40px;border-right:1px solid rgba(255,255,255,.2)}
+.marquee-track span:nth-child(even){color:var(--ochre)}
+.marquee-track span:nth-child(3n){color:var(--lime)}
+@keyframes scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ---------- SECTION BASE ---------- */
+section{padding:96px 0;position:relative;z-index:2}
+.sec-head{margin-bottom:56px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:20px}
+.sec-head .kicker{display:flex;align-items:baseline;gap:18px}
+.sec-head .num{
+  font-family:var(--display);font-style:italic;font-size:64px;font-weight:300;line-height:.9;
+  color:var(--coral);
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-size:clamp(40px, 6vw, 80px);
+  font-weight:400;line-height:.95;letter-spacing:-.02em;
+  margin-top:8px;
+}
+.sec-head h2 em{font-style:italic;color:var(--cobalt)}
+.sec-head .pitch{max-width:420px;font-size:15px;opacity:.75}
+@media(max-width:780px){
+  .sec-head{grid-template-columns:1fr}
+}
+
+/* ---------- SECTION 1: TOOLKIT ---------- */
+#toolkit{background:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+
+.tool-tabs{
+  display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--ink);
+  border-radius:99px;
+  padding:6px;
+  background:var(--paper);
+  margin-bottom:40px;
+  width:fit-content;
+  max-width:100%;
+  overflow-x:auto;
+}
+.tool-tab{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:12px 20px;border-radius:99px;white-space:nowrap;
+  transition:all .2s ease;font-weight:500;
+}
+.tool-tab:hover{background:var(--cream-2)}
+.tool-tab.active{background:var(--ink);color:var(--cream)}
+
+.tool-panel{display:none}
+.tool-panel.active{display:grid;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.tool-panel{
+  grid-template-columns:1.3fr 1fr;
+  gap:48px;
+  align-items:start;
+}
+@media(max-width:900px){.tool-panel.active{grid-template-columns:1fr}}
+
+.tool-card-main{
+  background:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:18px;
+  padding:36px;
+  position:relative;
+  overflow:hidden;
+}
+.tool-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:6px 12px;border-radius:99px;
+  background:var(--ink);color:var(--cream);
+  margin-bottom:20px;
+}
+.tool-tag .swatch{width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.tool-card-main h3{
+  font-family:var(--display);font-weight:500;font-size:clamp(40px,5.5vw,72px);
+  line-height:.95;letter-spacing:-.02em;margin-bottom:16px;
+}
+.tool-card-main h3 em{font-style:italic;color:var(--cobalt)}
+.tool-card-main .tagline{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:22px;line-height:1.3;margin-bottom:28px;opacity:.9;
+}
+.tool-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+.tool-split > div{border-top:1px solid var(--ink);padding-top:14px}
+.tool-split h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:500;margin-bottom:12px;
+}
+.tool-split ul{list-style:none}
+.tool-split li{
+  padding:4px 0;
+  display:flex;gap:10px;align-items:flex-start;font-size:15px;
+}
+.tool-split li::before{content:"→";color:var(--coral);font-weight:700;flex-shrink:0}
+.tool-split .weak li::before{content:"×";color:var(--ink);opacity:.4}
+@media(max-width:560px){.tool-split{grid-template-columns:1fr}}
+
+.tool-aside{display:flex;flex-direction:column;gap:20px}
+.aside-card{
+  border:1px solid var(--ink);border-radius:14px;
+  padding:22px;background:var(--paper);
+}
+.aside-card h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.aside-card .big{
+  font-family:var(--display);font-weight:400;font-size:22px;line-height:1.3;
+  font-style:italic;
+}
+.price-tiers{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.price-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:8px 0;border-top:1px dashed var(--rule);
+  font-family:var(--mono);font-size:13px;
+}
+.price-row:first-child{border-top:0}
+.price-row .plan{font-weight:500}
+.price-row .cost{color:var(--cobalt);font-weight:500}
+.scenario{
+  background:var(--ink);color:var(--cream);border-radius:14px;padding:22px;
+}
+.scenario .quote{
+  font-family:var(--display);font-style:italic;font-size:20px;line-height:1.35;font-weight:300;
+  margin-bottom:14px;
+}
+.scenario .byline{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.7;
+}
+
+/* Tool swatches (unique color per tool) */
+.tool-card-main[data-tool="chatgpt"]{background:linear-gradient(135deg,var(--paper) 0%, #E6F7F0 100%)}
+.tool-card-main[data-tool="chatgpt"] .tool-tag .swatch{background:var(--teal)}
+.tool-card-main[data-tool="claude"]{background:linear-gradient(135deg,var(--paper) 0%, #FFE8DF 100%)}
+.tool-card-main[data-tool="claude"] .tool-tag .swatch{background:var(--coral)}
+.tool-card-main[data-tool="gemini"]{background:linear-gradient(135deg,var(--paper) 0%, #E5E5FF 100%)}
+.tool-card-main[data-tool="gemini"] .tool-tag .swatch{background:var(--cobalt)}
+.tool-card-main[data-tool="copilot"]{background:linear-gradient(135deg,var(--paper) 0%, #FFF4D6 100%)}
+.tool-card-main[data-tool="copilot"] .tool-tag .swatch{background:var(--ochre)}
+.tool-card-main[data-tool="perplexity"]{background:linear-gradient(135deg,var(--paper) 0%, #F5E5FF 100%)}
+.tool-card-main[data-tool="perplexity"] .tool-tag .swatch{background:var(--lilac)}
+.tool-card-main[data-tool="ghcopilot"]{background:linear-gradient(135deg,var(--paper) 0%, #E2F5CE 100%)}
+.tool-card-main[data-tool="ghcopilot"] .tool-tag .swatch{background:var(--lime)}
+
+/* Compare matrix */
+.matrix-wrap{margin-top:72px;border-top:3px solid var(--ink);padding-top:40px}
+.matrix-wrap h3{
+  font-family:var(--display);font-size:clamp(28px,4vw,48px);font-weight:400;
+  letter-spacing:-.02em;margin-bottom:8px;
+}
+.matrix-wrap h3 em{font-style:italic;color:var(--cobalt)}
+.matrix-wrap .subtitle{opacity:.7;margin-bottom:28px;font-size:15px}
+.matrix-table{
+  width:100%;border-collapse:collapse;
+  font-family:var(--mono);font-size:13px;
+  background:var(--paper);border:1px solid var(--ink);border-radius:14px;
+  overflow:hidden;
+}
+.matrix-table th,.matrix-table td{
+  padding:14px 16px;text-align:left;
+  border-bottom:1px solid var(--rule);
+  vertical-align:middle;
+}
+.matrix-table th{
+  background:var(--ink);color:var(--cream);
+  font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;
+}
+.matrix-table tbody tr:hover{background:var(--cream-2)}
+.matrix-table tbody tr:last-child td{border-bottom:0}
+.matrix-table td:first-child{font-weight:600;font-family:var(--body)}
+.pill{
+  display:inline-block;padding:3px 10px;border-radius:99px;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--cream-2);border:1px solid var(--rule);
+}
+.pill.win{background:var(--lime);border-color:var(--ink)}
+.pill.mid{background:var(--ochre);border-color:var(--ink)}
+.pill.low{background:var(--cream-2)}
+.matrix-scroll{overflow-x:auto}
+
+/* ---------- SECTION 2: PICKER/QUIZ ---------- */
+#picker{background:var(--ink);color:var(--cream);border-bottom:3px solid var(--ink)}
+#picker .sec-head{border-color:var(--cream)}
+#picker .sec-head .num{color:var(--lime)}
+#picker .sec-head h2 em{color:var(--lime)}
+
+.picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:900px){.picker-grid{grid-template-columns:1fr}}
+
+.picker-intro{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(22px,2.5vw,32px);line-height:1.3;
+  padding-right:20px;
+}
+.picker-intro .highlight{background:var(--lime);color:var(--ink);padding:2px 10px;border-radius:4px;font-style:normal;font-weight:600}
+
+.picker-card{
+  background:var(--paper);color:var(--ink);
+  border-radius:18px;padding:32px;
+  border:3px solid var(--cream);
+}
+.picker-card h3{
+  font-family:var(--display);font-size:26px;font-weight:500;margin-bottom:6px;
+}
+.picker-card p.q-sub{font-size:14px;opacity:.7;margin-bottom:20px}
+.q-options{display:grid;gap:10px}
+.q-opt{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;
+  border:1px solid var(--ink);border-radius:10px;
+  font-family:var(--body);font-size:14px;font-weight:500;
+  background:var(--paper);
+  text-align:left;transition:all .15s ease;
+  width:100%;
+}
+.q-opt:hover{background:var(--cream);transform:translateX(3px)}
+.q-opt.selected{background:var(--lime);border-width:2px;padding:13px 15px}
+.q-opt .dot{width:10px;height:10px;border-radius:50%;background:var(--ink);flex-shrink:0}
+.q-opt.selected .dot{background:var(--coral)}
+.q-progress{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.6;margin-bottom:16px;
+}
+.q-actions{display:flex;justify-content:space-between;margin-top:22px;gap:12px}
+.btn{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  padding:12px 20px;border-radius:99px;font-weight:500;
+  transition:all .15s ease;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-primary:hover{background:var(--cobalt);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--coral)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none;background:var(--ink)}
+.btn-ghost{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--cream)}
+
+.q-result{
+  display:none;
+}
+.q-result.show{display:block;animation:fadeIn .4s ease}
+.q-result .winner{
+  font-family:var(--display);font-size:48px;font-style:italic;font-weight:500;
+  color:var(--cobalt);line-height:1;margin-bottom:8px;
+}
+.q-result .why{font-size:15px;margin-bottom:16px}
+.q-result .runner{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding-top:14px;border-top:1px dashed var(--rule);
+}
+
+/* ---------- SECTION 3: PLAYBOOK ---------- */
+#playbook{background:var(--paper)}
+
+.dept-filters{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px;
+}
+.dept-chip{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:10px 16px;border:1px solid var(--ink);border-radius:99px;
+  font-weight:500;
+  transition:all .15s ease;background:var(--paper);
+}
+.dept-chip:hover{background:var(--cream)}
+.dept-chip.active{background:var(--ink);color:var(--cream)}
+
+.usecase-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+}
+.usecase{
+  background:var(--paper);
+  border:1px solid var(--ink);
+  border-radius:14px;
+  padding:24px;
+  cursor:pointer;
+  transition:all .2s ease;
+  display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
+}
+.usecase:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.usecase.open{background:var(--cream)}
+.usecase .uc-dept{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;width:fit-content;
+  background:var(--ink);color:var(--cream);
+}
+.usecase[data-dept="marketing"] .uc-dept{background:var(--coral);color:var(--ink)}
+.usecase[data-dept="sales"] .uc-dept{background:var(--cobalt);color:var(--cream)}
+.usecase[data-dept="ops"] .uc-dept{background:var(--teal);color:var(--cream)}
+.usecase[data-dept="hr"] .uc-dept{background:var(--lilac);color:var(--ink)}
+.usecase[data-dept="finance"] .uc-dept{background:var(--ochre);color:var(--ink)}
+.usecase[data-dept="dev"] .uc-dept{background:var(--lime);color:var(--ink)}
+.usecase[data-dept="exec"] .uc-dept{background:var(--pink);color:var(--ink)}
+
+.usecase h4{
+  font-family:var(--display);font-size:22px;font-weight:500;line-height:1.15;
+  letter-spacing:-.01em;
+}
+.usecase .short{font-size:14px;opacity:.85}
+.usecase .details{
+  display:none;
+  border-top:1px dashed var(--rule);
+  padding-top:14px;margin-top:6px;
+  font-size:14px;
+  gap:10px;flex-direction:column;
+}
+.usecase.open .details{display:flex}
+.usecase .details strong{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:3px}
+.tool-rec{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:12px;font-weight:500;
+  padding:4px 10px;border-radius:99px;
+  background:var(--lime);border:1px solid var(--ink);
+  width:fit-content;
+}
+.expand-hint{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.4;margin-top:auto;
+}
+.usecase.open .expand-hint{display:none}
+
+/* ---------- SECTION 4: DISCLOSURE ---------- */
+#disclosure{background:var(--cream);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+
+.disc-intro{
+  display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:start;
+  margin-bottom:56px;
+}
+.disc-intro p{
+  font-family:var(--display);font-weight:300;font-style:italic;
+  font-size:clamp(22px,2.4vw,30px);line-height:1.3;
+}
+.disc-intro p em{font-style:normal;font-weight:500;background:var(--lime);padding:0 6px}
+.disc-principles{display:flex;flex-direction:column;gap:16px}
+.disc-principle{
+  display:grid;grid-template-columns:48px 1fr;gap:16px;
+  padding:16px 0;border-top:1px solid var(--ink);
+}
+.disc-principle:first-child{border-top:0;padding-top:0}
+.disc-principle .p-num{
+  font-family:var(--display);font-style:italic;font-size:40px;font-weight:400;
+  line-height:1;color:var(--coral);
+}
+.disc-principle h4{
+  font-family:var(--body);font-weight:600;font-size:15px;margin-bottom:4px;
+}
+.disc-principle p{font-size:14px;opacity:.85}
+
+@media(max-width:900px){.disc-intro{grid-template-columns:1fr;gap:32px}}
+
+/* Disclosure matrix */
+.disclose-matrix{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--ink);border-radius:14px;overflow:hidden;
+  margin-bottom:48px;
+}
+.disclose-col{padding:28px}
+.disclose-col.yes{background:var(--lime)}
+.disclose-col.no{background:var(--paper);border-left:1px solid var(--ink)}
+.disclose-col h3{
+  font-family:var(--display);font-size:32px;font-weight:500;margin-bottom:4px;
+}
+.disclose-col h3 em{font-style:italic}
+.disclose-col .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px;opacity:.7}
+.disclose-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.disclose-col li{display:flex;gap:10px;line-height:1.45}
+.disclose-col.yes li::before{content:"✓";color:var(--ink);font-weight:800;flex-shrink:0}
+.disclose-col.no li::before{content:"–";color:var(--ink);opacity:.5;flex-shrink:0}
+@media(max-width:780px){
+  .disclose-matrix{grid-template-columns:1fr}
+  .disclose-col.no{border-left:0;border-top:1px solid var(--ink)}
+}
+
+/* Template generator */
+.tpl-wrap{
+  background:var(--paper);
+  border:1px solid var(--ink);border-radius:18px;
+  padding:36px;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:40px;
+}
+@media(max-width:900px){.tpl-wrap{grid-template-columns:1fr;padding:28px}}
+
+.tpl-wrap h3{
+  font-family:var(--display);font-size:36px;font-weight:400;line-height:1;
+  letter-spacing:-.02em;margin-bottom:8px;
+}
+.tpl-wrap h3 em{font-style:italic;color:var(--cobalt)}
+.tpl-wrap .sub{font-size:14px;opacity:.75;margin-bottom:20px}
+
+.tpl-form{display:flex;flex-direction:column;gap:18px}
+.form-row{display:flex;flex-direction:column;gap:6px}
+.form-row label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  font-weight:500;
+}
+.form-row select,.form-row input{
+  font-family:var(--body);font-size:14px;
+  padding:12px 14px;border:1px solid var(--ink);border-radius:10px;
+  background:var(--paper);
+}
+.form-row select:focus,.form-row input:focus{outline:2px solid var(--cobalt);outline-offset:2px}
+
+.tpl-output{
+  background:var(--ink);color:var(--cream);
+  border-radius:14px;padding:24px;
+  display:flex;flex-direction:column;gap:14px;
+  position:relative;
+}
+.tpl-output .tag{
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.6;
+}
+.tpl-output .body{
+  font-family:var(--display);font-weight:300;font-style:italic;
+  font-size:20px;line-height:1.45;
+  min-height:120px;
+}
+.tpl-output .copy-btn{
+  align-self:flex-start;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 16px;border-radius:99px;
+  background:var(--lime);color:var(--ink);font-weight:600;
+  transition:all .15s ease;
+}
+.tpl-output .copy-btn:hover{transform:translateY(-2px)}
+.tpl-output .copy-btn.copied{background:var(--coral)}
+
+/* Disclosure examples */
+.examples{
+  margin-top:64px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;
+}
+.example{
+  padding:22px;border:1px solid var(--ink);border-radius:14px;
+  background:var(--paper);
+}
+.example .level{
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  padding:4px 10px;border-radius:99px;
+  background:var(--ink);color:var(--cream);
+  display:inline-block;margin-bottom:14px;
+}
+.example.subtle .level{background:var(--teal)}
+.example.moderate .level{background:var(--ochre);color:var(--ink)}
+.example.explicit .level{background:var(--coral);color:var(--ink)}
+.example p{
+  font-family:var(--display);font-weight:300;font-style:italic;font-size:17px;line-height:1.45;
+}
+
+/* ---------- SECTION 5: PITFALLS ---------- */
+#pitfalls{background:var(--paper)}
+.pitfall-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0;
+  border:1px solid var(--ink);border-radius:14px;overflow:hidden;
+}
+.pitfall{
+  padding:28px;
+  border-right:1px solid var(--ink);
+  border-bottom:1px solid var(--ink);
+  background:var(--paper);
+  position:relative;
+}
+.pitfall:nth-child(3n){border-right:0}
+.pitfall .num{
+  font-family:var(--display);font-style:italic;font-size:48px;font-weight:300;
+  color:var(--coral);line-height:1;margin-bottom:8px;
+}
+.pitfall h4{
+  font-family:var(--display);font-size:22px;font-weight:500;line-height:1.15;margin-bottom:10px;
+}
+.pitfall p{font-size:14px;opacity:.85}
+.pitfall .fix{
+  margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule);
+  font-family:var(--mono);font-size:12px;letter-spacing:.04em;
+}
+.pitfall .fix::before{content:"FIX → ";color:var(--cobalt);font-weight:600}
+
+@media(max-width:900px){
+  .pitfall{border-right:0}
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:var(--ink);color:var(--cream);
+  padding:80px 0 40px;
+  position:relative;z-index:2;
+}
+.foot-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;
+  padding-bottom:40px;border-bottom:1px solid rgba(246,239,224,.2);
+}
+.foot-grid h5{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  margin-bottom:14px;opacity:.7;
+}
+.foot-tagline{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(28px,4vw,52px);line-height:1.05;letter-spacing:-.02em;
+}
+.foot-tagline em{font-style:normal;color:var(--ochre);font-weight:500}
+.foot-links{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.foot-links a{opacity:.85;border-bottom:1px solid transparent;padding-bottom:2px;width:fit-content}
+.foot-links a:hover{opacity:1;border-color:var(--lime)}
+.foot-meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;
+  padding-top:30px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  opacity:.7;
+}
+@media(max-width:780px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+
+/* ---------- RESPONSIVE NUDGES ---------- */
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .nav-inner{padding:12px 18px}
+  .tool-card-main{padding:24px}
+  .tpl-wrap{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">The Working Brief <span class="dot"></span></a>
+    <div class="nav-links">
+      <a href="#toolkit">The Toolkit</a>
+      <a href="#picker">Find Your Tool</a>
+      <a href="#playbook">Playbook</a>
+      <a href="#disclosure">Disclosure</a>
+      <a href="#pitfalls">Pitfalls</a>
+    </div>
+    <a href="#picker" class="nav-cta">Start Picker</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <span class="float-shape float-1"></span>
+  <span class="float-shape float-2"></span>
+  <div class="wrap">
+    <div class="hero-meta">
+      <span class="issue">Issue Nº 01 · A Practical Field Guide</span>
+      <span class="issue">For humans who still do the thinking</span>
+    </div>
+    <h1>
+      AI <span class="i1">at work</span>,<br />
+      without the <span class="i2 u">hype</span>.
+    </h1>
+    <div class="hero-lede">
+      <p>A practical, colorful guide to using AI for <em>real business efficiency</em>— which tool to reach for, how to get the most out of it, and how to disclose its use without sounding like a legal memo.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="num">75%</div>
+          <div class="lbl">Knowledge workers now use generative AI</div>
+        </div>
+        <div class="stat">
+          <div class="num">67%</div>
+          <div class="lbl">Of people want more transparency about AI use</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Draft · Don't dictate</span>
+    <span>Specialists beat generalists</span>
+    <span>Show your work</span>
+    <span>Privacy is a feature</span>
+    <span>One tool is a start</span>
+    <span>Humans stay in the loop</span>
+    <span>Draft · Don't dictate</span>
+    <span>Specialists beat generalists</span>
+    <span>Show your work</span>
+    <span>Privacy is a feature</span>
+    <span>One tool is a start</span>
+    <span>Humans stay in the loop</span>
+  </div>
+</div>
+
+<!-- SECTION 1: THE TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">
+        <div class="num">01</div>
+        <div>
+          <span class="eyebrow">The Toolkit</span>
+          <h2>Know <em>what each tool</em><br/>is actually good at.</h2>
+        </div>
+      </div>
+      <p class="pitch">The big chat AIs overlap a lot. But each one has a different sweet spot — and picking the right one saves hours. Tap any tool below for a deep dive.</p>
+    </div>
+
+    <div class="tool-tabs" role="tablist">
+      <button class="tool-tab active" data-tool="chatgpt">ChatGPT</button>
+      <button class="tool-tab" data-tool="claude">Claude</button>
+      <button class="tool-tab" data-tool="gemini">Gemini</button>
+      <button class="tool-tab" data-tool="copilot">Microsoft Copilot</button>
+      <button class="tool-tab" data-tool="perplexity">Perplexity</button>
+      <button class="tool-tab" data-tool="ghcopilot">GitHub Copilot</button>
+    </div>
+
+    <!-- ChatGPT -->
+    <div class="tool-panel active" data-panel="chatgpt">
+      <div class="tool-card-main" data-tool="chatgpt">
+        <span class="tool-tag"><span class="swatch"></span> OpenAI · General Purpose</span>
+        <h3>Chat<em>GPT</em></h3>
+        <p class="tagline">The most versatile, most-widely-adopted assistant. The Swiss Army knife — enormous ecosystem, mobile-first voice, and an army of custom GPTs.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>General drafting, brainstorming, summarizing</li>
+              <li>Image generation and editing in-chat</li>
+              <li>Building custom GPTs for repeated team workflows</li>
+              <li>Advanced Voice Mode for on-the-go brainstorming</li>
+              <li>Data analysis on uploaded spreadsheets and PDFs</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>Less deep integration with your company's files than Copilot or Gemini</li>
+              <li>Long-context reasoning less consistent than Claude or Gemini</li>
+              <li>Real-time research is better in Perplexity (cleaner citations)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Free</span><span class="cost">$0</span></div>
+            <div class="price-row"><span class="plan">Plus</span><span class="cost">$20/mo</span></div>
+            <div class="price-row"><span class="plan">Business</span><span class="cost">$25/user/mo</span></div>
+            <div class="price-row"><span class="plan">Enterprise</span><span class="cost">Custom</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Solo founders, marketers, and generalists who want one tool that does a bit of everything without a learning curve.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"I built a custom GPT trained on our brand voice. New hires draft first-pass social copy that sounds like us — I just edit. Cut my review time by two-thirds."</p>
+          <div class="byline">— Marketing Lead, 40-person SaaS</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Claude -->
+    <div class="tool-panel" data-panel="claude">
+      <div class="tool-card-main" data-tool="claude">
+        <span class="tool-tag"><span class="swatch"></span> Anthropic · Reasoning & Writing</span>
+        <h3>Clau<em>de</em></h3>
+        <p class="tagline">The thoughtful collaborator. Known for nuanced writing, careful reasoning, and handling long, complex documents without losing the thread.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>Long-form writing: reports, proposals, briefs, memos</li>
+              <li>Reading and synthesizing huge documents (contracts, transcripts, research)</li>
+              <li>Software development — Claude Code runs in your terminal; Opus is widely ranked top-tier for coding</li>
+              <li>Following multi-step instructions without drifting</li>
+              <li>Creating files: Word docs, slides, spreadsheets, PDFs</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>No native image generation in chat (yet)</li>
+              <li>Smaller ecosystem of custom apps than ChatGPT's GPTs</li>
+              <li>Less tightly woven into Google/Microsoft office suites</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Free</span><span class="cost">$0</span></div>
+            <div class="price-row"><span class="plan">Pro</span><span class="cost">$20/mo</span></div>
+            <div class="price-row"><span class="plan">Max</span><span class="cost">$100/mo</span></div>
+            <div class="price-row"><span class="plan">Team</span><span class="cost">$30/user/mo</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Consultants, analysts, writers, and developers who care about the quality and nuance of the output, not just getting <em>something</em> fast.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"I fed Claude a 120-page RFP and asked for a compliance matrix with every requirement mapped to our capabilities. Got a clean table back in a minute. Saved a weekend."</p>
+          <div class="byline">— Proposal Director, Gov-tech Firm</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Gemini -->
+    <div class="tool-panel" data-panel="gemini">
+      <div class="tool-card-main" data-tool="gemini">
+        <span class="tool-tag"><span class="swatch"></span> Google · Workspace-Native</span>
+        <h3>Gemi<em>ni</em></h3>
+        <p class="tagline">The Google-native power tool. Lives inside Docs, Sheets, Gmail, and Meet — which is either a superpower or irrelevant, depending on your stack.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>Summarizing Gmail threads and generating replies in-line</li>
+              <li>"Help me write" / "Help me organize" inside Docs and Sheets</li>
+              <li>Multimodal: video, image, audio analysis in one prompt</li>
+              <li>Massive context windows for long documents</li>
+              <li>Strong image generation (Nano Banana / Imagen lineage)</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>Less useful if your team is on Microsoft 365 or not on Google</li>
+              <li>Sometimes more cautious or hedge-y on creative tasks vs Claude/ChatGPT</li>
+              <li>Custom agents / marketplace less mature than ChatGPT's</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Free</span><span class="cost">$0</span></div>
+            <div class="price-row"><span class="plan">AI Pro</span><span class="cost">~$20/mo</span></div>
+            <div class="price-row"><span class="plan">AI Ultra</span><span class="cost">~$250/mo</span></div>
+            <div class="price-row"><span class="plan">Workspace add-on</span><span class="cost">per seat</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Teams that live in Google Workspace — and want AI <em>in their existing tabs</em> rather than as another window to flip to.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"Gemini summarizes every meeting recording in Drive and drafts the follow-up email. Our ops team stopped writing recaps manually — it's been six months."</p>
+          <div class="byline">— Chief of Staff, Ed-tech Startup</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Copilot -->
+    <div class="tool-panel" data-panel="copilot">
+      <div class="tool-card-main" data-tool="copilot">
+        <span class="tool-tag"><span class="swatch"></span> Microsoft · Enterprise M365</span>
+        <h3>Micro<em>soft Copilot</em></h3>
+        <p class="tagline">The enterprise glue. AI woven into Word, Excel, Outlook, Teams, and PowerPoint — with your tenant data, behind your firewall.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>Drafting Word docs from notes, then editing in place</li>
+              <li>Excel: formulas, analysis, and charting from natural-language prompts</li>
+              <li>Summarizing Teams meetings and catching you up on missed chats</li>
+              <li>Email triage and draft replies in Outlook</li>
+              <li>Enterprise-grade data handling under your Microsoft tenant</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>Outside the Microsoft ecosystem, it's just OK — others are better standalones</li>
+              <li>Rollout and licensing can be a project in itself</li>
+              <li>Some review complaints that in-app output lacks polish of Claude or ChatGPT for free-form writing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Copilot (free)</span><span class="cost">$0</span></div>
+            <div class="price-row"><span class="plan">Copilot Pro</span><span class="cost">$20/mo</span></div>
+            <div class="price-row"><span class="plan">M365 Copilot</span><span class="cost">$30/user/mo</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Companies already on M365 who want AI that touches <em>their</em> SharePoint, OneDrive, and Outlook — not a generic chatbot.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"Our legal team asked Copilot to find every contract in SharePoint with an auto-renew clause expiring this quarter. Done in one prompt. That used to be a week of paralegal work."</p>
+          <div class="byline">— IT Director, Mid-Market Insurance</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Perplexity -->
+    <div class="tool-panel" data-panel="perplexity">
+      <div class="tool-card-main" data-tool="perplexity">
+        <span class="tool-tag"><span class="swatch"></span> Perplexity · Answer Engine</span>
+        <h3>Perple<em>xity</em></h3>
+        <p class="tagline">The research-first answer engine. Every claim shows its sources — closer to a speed-reading analyst than a chatbot.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>Live research with inline citations you can verify</li>
+              <li>Competitive intelligence and market scans</li>
+              <li>Quick sourcing for articles, pitches, and briefings</li>
+              <li>Finance/Academic/Reddit-focused modes for depth</li>
+              <li>Spaces for threading research projects over time</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>Not built for deep creative drafting or long-form writing</li>
+              <li>Less capable for code, complex agents, or multimodal tasks</li>
+              <li>Quality of answers depends on what the open web serves up</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Free</span><span class="cost">$0</span></div>
+            <div class="price-row"><span class="plan">Pro</span><span class="cost">$20/mo</span></div>
+            <div class="price-row"><span class="plan">Enterprise</span><span class="cost">$40/user/mo</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Researchers, journalists, analysts, consultants — anyone who needs answers <em>with receipts</em> rather than a confident-sounding paragraph.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"Pre-call prep used to take an hour per prospect. Now I hand Perplexity the company name and walk in with a sourced brief on funding, hiring trends, and recent press."</p>
+          <div class="byline">— Enterprise AE, Fintech</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- GitHub Copilot -->
+    <div class="tool-panel" data-panel="ghcopilot">
+      <div class="tool-card-main" data-tool="ghcopilot">
+        <span class="tool-tag"><span class="swatch"></span> GitHub · IDE Autocomplete</span>
+        <h3>GitHub <em>Copilot</em></h3>
+        <p class="tagline">The pair-programmer that lives inside your editor. Suggests next lines, fixes, and whole functions as you type in VS Code, JetBrains, Neovim, etc.</p>
+        <div class="tool-split">
+          <div>
+            <h4>Sweet Spot</h4>
+            <ul>
+              <li>In-IDE autocomplete for known languages and frameworks</li>
+              <li>Writing boilerplate, tests, and docstrings</li>
+              <li>Explaining unfamiliar code with /explain</li>
+              <li>Chat inside the editor with repo context</li>
+              <li>Tight GitHub workflow integration (PR review, issues)</li>
+            </ul>
+          </div>
+          <div class="weak">
+            <h4>Where Others Beat It</h4>
+            <ul>
+              <li>Less capable for deep refactors across a whole repo — Claude Code or Cursor tend to do better</li>
+              <li>Not a general writing assistant</li>
+              <li>Model quality matters — pick model carefully inside Copilot's picker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="tool-aside">
+        <div class="aside-card">
+          <h4>Tier Guide (USD · approx)</h4>
+          <div class="price-tiers">
+            <div class="price-row"><span class="plan">Free</span><span class="cost">$0 (limited)</span></div>
+            <div class="price-row"><span class="plan">Pro</span><span class="cost">$10/mo</span></div>
+            <div class="price-row"><span class="plan">Business</span><span class="cost">$19/user/mo</span></div>
+            <div class="price-row"><span class="plan">Enterprise</span><span class="cost">$39/user/mo</span></div>
+          </div>
+        </div>
+        <div class="aside-card">
+          <h4>Best-fit persona</h4>
+          <p class="big">Working software developers who want AI <em>in the editor</em> — not in a separate chat window they have to alt-tab to.</p>
+        </div>
+        <div class="scenario">
+          <p class="quote">"Our internal survey showed devs shipping ~30% more small PRs after rollout. Biggest gains were in writing tests and boring glue code — nobody misses that."</p>
+          <div class="byline">— Engineering Manager, B2B SaaS</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Compare matrix -->
+    <div class="matrix-wrap">
+      <h3>At a <em>glance</em>.</h3>
+      <p class="subtitle">One row per tool, one column per job. Scan it the way you would a sports page.</p>
+      <div class="matrix-scroll">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Drafting</th>
+              <th>Long Docs</th>
+              <th>Research + Citations</th>
+              <th>Code</th>
+              <th>Images</th>
+              <th>Data / Spreadsheets</th>
+              <th>Workspace Integration</th>
+              <th>Voice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ChatGPT</td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill mid">OK</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill win">Top</span></td>
+            </tr>
+            <tr>
+              <td>Claude</td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill low">Growing</span></td>
+              <td><span class="pill low">Limited</span></td>
+            </tr>
+            <tr>
+              <td>Gemini</td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill win">Top (Sheets)</span></td>
+              <td><span class="pill win">Top (Google)</span></td>
+              <td><span class="pill mid">Good</span></td>
+            </tr>
+            <tr>
+              <td>M365 Copilot</td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill win">Top (Excel)</span></td>
+              <td><span class="pill win">Top (MS)</span></td>
+              <td><span class="pill mid">Good</span></td>
+            </tr>
+            <tr>
+              <td>Perplexity</td>
+              <td><span class="pill low">Basic</span></td>
+              <td><span class="pill mid">Good</span></td>
+              <td><span class="pill win">Top</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill low">Limited</span></td>
+              <td><span class="pill mid">Good</span></td>
+            </tr>
+            <tr>
+              <td>GitHub Copilot</td>
+              <td><span class="pill low">N/A</span></td>
+              <td><span class="pill low">N/A</span></td>
+              <td><span class="pill low">N/A</span></td>
+              <td><span class="pill win">Top (IDE)</span></td>
+              <td><span class="pill low">N/A</span></td>
+              <td><span class="pill low">N/A</span></td>
+              <td><span class="pill win">Top (Git)</span></td>
+              <td><span class="pill low">N/A</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 2: FIND YOUR TOOL -->
+<section id="picker">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">
+        <div class="num">02</div>
+        <div>
+          <span class="eyebrow">Find Your Tool</span>
+          <h2>Answer three <em>questions</em>,<br/>get a recommendation.</h2>
+        </div>
+      </div>
+      <p class="pitch" style="color:var(--cream);opacity:.75">A lightweight picker based on how you actually work. No emails, no signup — just three taps.</p>
+    </div>
+
+    <div class="picker-grid">
+      <div class="picker-intro">
+        The right AI tool is the one <span class="highlight">closest to where your work happens</span>. Not the shiniest one. Not the cheapest. The one that disappears into your existing day.
+      </div>
+      <div class="picker-card">
+        <div id="q-stage">
+          <div class="q-progress" id="q-progress">Question <span id="q-cur">1</span> of 3</div>
+          <h3 id="q-title">Where does your work actually live?</h3>
+          <p class="q-sub" id="q-sub">Pick the environment you spend the most time in day-to-day.</p>
+          <div class="q-options" id="q-options"></div>
+          <div class="q-actions">
+            <button class="btn btn-ghost" id="q-back" disabled>← Back</button>
+            <button class="btn btn-primary" id="q-next" disabled>Next →</button>
+          </div>
+        </div>
+        <div class="q-result" id="q-result">
+          <div class="q-progress">Your match</div>
+          <div class="winner" id="result-name"></div>
+          <div class="why" id="result-why"></div>
+          <div class="runner" id="result-runner"></div>
+          <div class="q-actions">
+            <button class="btn btn-ghost" id="q-restart">↺ Start over</button>
+            <a href="#playbook" class="btn btn-primary">See use cases →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: PLAYBOOK -->
+<section id="playbook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">
+        <div class="num">03</div>
+        <div>
+          <span class="eyebrow">The Business Playbook</span>
+          <h2>Real use cases,<br/><em>by department</em>.</h2>
+        </div>
+      </div>
+      <p class="pitch">Tap any card to open it. Filter by team. These are tested patterns, not theory.</p>
+    </div>
+
+    <div class="dept-filters" id="dept-filters">
+      <button class="dept-chip active" data-filter="all">All</button>
+      <button class="dept-chip" data-filter="marketing">Marketing</button>
+      <button class="dept-chip" data-filter="sales">Sales</button>
+      <button class="dept-chip" data-filter="ops">Operations</button>
+      <button class="dept-chip" data-filter="hr">HR / People</button>
+      <button class="dept-chip" data-filter="finance">Finance</button>
+      <button class="dept-chip" data-filter="dev">Engineering</button>
+      <button class="dept-chip" data-filter="exec">Exec / Leadership</button>
+    </div>
+
+    <div class="usecase-grid" id="usecase-grid"></div>
+  </div>
+</section>
+
+<!-- SECTION 4: DISCLOSURE -->
+<section id="disclosure">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">
+        <div class="num">04</div>
+        <div>
+          <span class="eyebrow">Disclosure & Attribution</span>
+          <h2>How to be honest <em>about AI</em><br/>without getting weird.</h2>
+        </div>
+      </div>
+      <p class="pitch">Disclosure isn't a legal checkbox — it's how you earn trust. Here's the practical version.</p>
+    </div>
+
+    <div class="disc-intro">
+      <p>The rule of thumb: disclose when AI <em>materially shaped</em> the final product, when it processed someone else's data, or when the audience would be surprised to learn it was used. Otherwise, use your judgment.</p>
+      <div class="disc-principles">
+        <div class="disc-principle"><div class="p-num">01</div><div><h4>Differentiate AI-as-Service vs AI-as-Tool</h4><p>If AI <em>is</em> the deliverable, disclose. If it helped you produce a human deliverable (like a grammar check), usually don't.</p></div></div>
+        <div class="disc-principle"><div class="p-num">02</div><div><h4>Be specific, not generic</h4><p>"Drafted with AI" tells people nothing. "Used Claude to summarize transcripts; final analysis by author" is useful.</p></div></div>
+        <div class="disc-principle"><div class="p-num">03</div><div><h4>Lead with human oversight</h4><p>Clients and readers care more about "who checked it" than "which model wrote it." Name the reviewer.</p></div></div>
+        <div class="disc-principle"><div class="p-num">04</div><div><h4>Keep a written internal policy</h4><p>External disclosure only works when your team agrees internally on what counts as "materially used."</p></div></div>
+      </div>
+    </div>
+
+    <!-- Yes / no matrix -->
+    <div class="disclose-matrix">
+      <div class="disclose-col yes">
+        <div class="lbl">Disclose when</div>
+        <h3>Yes <em>— tell them.</em></h3>
+        <ul>
+          <li>AI generated content that will be published or sent externally (posts, copy, reports, newsletters)</li>
+          <li>AI processed a client's, customer's, or employee's personal data</li>
+          <li>AI produced synthetic media — voice clones, avatars, realistic imagery</li>
+          <li>A decision affecting someone (credit, hiring, triage) was influenced by AI</li>
+          <li>Your contract, privacy policy, or regulator requires it (EU AI Act, FTC, California AB 2013, etc.)</li>
+          <li>The audience would reasonably want to know — if it would surprise them, disclose</li>
+        </ul>
+      </div>
+      <div class="disclose-col no">
+        <div class="lbl">Usually skip when</div>
+        <h3>No <em>— it's just a tool.</em></h3>
+        <ul>
+          <li>AI served as a grammar/spell-check on writing you authored</li>
+          <li>You used it for background research but wrote the output yourself</li>
+          <li>Internal notes, drafts, or personal to-dos</li>
+          <li>Code autocomplete that you reviewed and committed</li>
+          <li>Brainstorming or ideation where the final product is your own synthesis</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Template generator -->
+    <div class="tpl-wrap">
+      <div>
+        <h3>Build a <em>disclosure</em> line.</h3>
+        <p class="sub">Pick the context and level — we'll write a clean, honest line you can paste directly.</p>
+        <form class="tpl-form" id="tpl-form" onsubmit="return false">
+          <div class="form-row">
+            <label for="tpl-context">Where will this appear?</label>
+            <select id="tpl-context">
+              <option value="article">Article, post, or newsletter</option>
+              <option value="report">Client report or deliverable</option>
+              <option value="image">Image, video, or synthetic media</option>
+              <option value="email">Email or memo</option>
+              <option value="product">Product feature or app</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="tpl-level">How much did AI do?</label>
+            <select id="tpl-level">
+              <option value="light">Light — edits, grammar, brainstorming</option>
+              <option value="moderate" selected>Moderate — drafted sections, I edited</option>
+              <option value="heavy">Heavy — AI-generated, I reviewed</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="tpl-tool">Which tool (optional)?</label>
+            <input id="tpl-tool" type="text" placeholder="e.g. Claude, ChatGPT, Gemini" />
+          </div>
+          <div class="form-row">
+            <label for="tpl-author">Reviewer / author name (optional)</label>
+            <input id="tpl-author" type="text" placeholder="e.g. Sam Rivera" />
+          </div>
+        </form>
+      </div>
+      <div class="tpl-output">
+        <span class="tag">Your disclosure line</span>
+        <div class="body" id="tpl-body"></div>
+        <button class="copy-btn" id="tpl-copy">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div class="examples">
+      <div class="example subtle">
+        <span class="level">Subtle · Footer</span>
+        <p>"Research assistance provided by Perplexity. All analysis and conclusions by the author."</p>
+      </div>
+      <div class="example moderate">
+        <span class="level">Moderate · Masthead</span>
+        <p>"This report was drafted with the help of Claude. Factual claims, methodology, and final recommendations were reviewed by the named author."</p>
+      </div>
+      <div class="example explicit">
+        <span class="level">Explicit · Image / Video</span>
+        <p>"This image was generated with an AI model. It does not depict a real event or person. Produced by [team], reviewed for accuracy on [date]."</p>
+      </div>
+      <div class="example moderate">
+        <span class="level">Client contract</span>
+        <p>"We may use AI tools to assist with drafting, research, and analysis under our firm's AI-use policy. All deliverables are reviewed by a named professional accountable for the work."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: PITFALLS -->
+<section id="pitfalls">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">
+        <div class="num">05</div>
+        <div>
+          <span class="eyebrow">Common Pitfalls</span>
+          <h2>Things that go wrong<br/><em>(and how to avoid them).</em></h2>
+        </div>
+      </div>
+      <p class="pitch">Nearly every team trips over the same six things. Here they are, with the fix.</p>
+    </div>
+
+    <div class="pitfall-list">
+      <div class="pitfall">
+        <div class="num">01</div>
+        <h4>Pasting confidential data into a free tool</h4>
+        <p>Free tiers often use your inputs for training. If a client contract or customer PII goes in, you may have just leaked it.</p>
+        <div class="fix">Use a business/enterprise tier with data-retention controls, or your own hosted API.</div>
+      </div>
+      <div class="pitfall">
+        <div class="num">02</div>
+        <h4>Trusting output without verification</h4>
+        <p>Every LLM can produce confident nonsense — fake citations, wrong numbers, made-up quotes. Shipping that is a career-ender.</p>
+        <div class="fix">Spot-check every factual claim. Treat AI as a fast intern, not a final editor.</div>
+      </div>
+      <div class="pitfall">
+        <div class="num">03</div>
+        <h4>Buying five overlapping tools</h4>
+        <p>Two AI writing tools don't make you write faster. They make you pay twice and context-switch.</p>
+        <div class="fix">Start with one generalist + one specialist. Add more only when a tool saves >1hr/week and the next best alternative can't.</div>
+      </div>
+      <div class="pitfall">
+        <div class="num">04</div>
+        <h4>No written policy, then surprised by misuse</h4>
+        <p>Without a policy, every employee invents their own rules. That's how confidential docs get fed to random apps.</p>
+        <div class="fix">Publish a one-page policy: approved tools, prohibited inputs, disclosure rules, a named owner.</div>
+      </div>
+      <div class="pitfall">
+        <div class="num">05</div>
+        <h4>Using AI for the strategy, not the chores</h4>
+        <p>The highest-leverage AI wins are boring: summarizing, reformatting, drafting first passes. Not "what should our strategy be?"</p>
+        <div class="fix">Automate the busywork. Keep the judgment calls human.</div>
+      </div>
+      <div class="pitfall">
+        <div class="num">06</div>
+        <h4>Over-disclosing or under-disclosing</h4>
+        <p>Both erode trust. "Drafted with AI" on a grammar-checked memo looks silly. Silent AI-generated reports look deceptive.</p>
+        <div class="fix">Match disclosure to material impact. Use the template generator above.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h5>The Working Brief</h5>
+        <p class="foot-tagline">Use AI <em>like a professional</em>. Everything else is just noise.</p>
+      </div>
+      <div>
+        <h5>Jump To</h5>
+        <div class="foot-links">
+          <a href="#toolkit">The Toolkit</a>
+          <a href="#picker">Find Your Tool</a>
+          <a href="#playbook">Business Playbook</a>
+          <a href="#disclosure">Disclosure Guide</a>
+          <a href="#pitfalls">Common Pitfalls</a>
+        </div>
+      </div>
+      <div>
+        <h5>Further Reading</h5>
+        <div class="foot-links">
+          <a href="https://knowledge.wharton.upenn.edu/article/why-ai-disclosure-matters-at-every-level/" target="_blank" rel="noopener">Wharton · Why AI Disclosure Matters</a>
+          <a href="https://sloanreview.mit.edu/article/artificial-intelligence-disclosures-are-key-to-customer-trust/" target="_blank" rel="noopener">MIT Sloan · AI Disclosures</a>
+          <a href="https://www.ibm.com/think/topics/ai-transparency" target="_blank" rel="noopener">IBM · AI Transparency</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>© The Working Brief · Open source, MIT</span>
+      <span>Drafted with AI · Reviewed by a human</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ====== TOOL TABS ====== */
+const tabs = document.querySelectorAll('.tool-tab');
+const panels = document.querySelectorAll('.tool-panel');
+tabs.forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    const tool = tab.dataset.tool;
+    document.querySelector(`.tool-panel[data-panel="${tool}"]`).classList.add('active');
+  });
+});
+
+/* ====== PICKER QUIZ ====== */
+const questions = [
+  {
+    title: "Where does your work actually live?",
+    sub: "Pick the environment you spend the most time in day-to-day.",
+    options: [
+      {label:"Google Workspace (Gmail, Docs, Sheets)", value:"google"},
+      {label:"Microsoft 365 (Outlook, Word, Excel, Teams)", value:"microsoft"},
+      {label:"A code editor / terminal", value:"code"},
+      {label:"The web — I work across a mix of tools", value:"mixed"},
+    ]
+  },
+  {
+    title: "What's your #1 AI use case?",
+    sub: "Choose the one that would save you the most time this week.",
+    options: [
+      {label:"Writing long-form docs, reports, proposals", value:"writing"},
+      {label:"Researching topics with sources I can cite", value:"research"},
+      {label:"Analyzing data, spreadsheets, or documents", value:"data"},
+      {label:"Writing or reviewing code", value:"code"},
+      {label:"Quick emails, summaries, general chat help", value:"general"},
+    ]
+  },
+  {
+    title: "How important is enterprise / data control?",
+    sub: "Think contracts, HIPAA, client confidentiality, private data.",
+    options: [
+      {label:"Critical — we handle regulated or confidential data", value:"high"},
+      {label:"Moderate — I want reasonable defaults", value:"mid"},
+      {label:"Not really — I mostly work on public-ish stuff", value:"low"},
+    ]
+  }
+];
+
+const recommendations = {
+  google: {writing:"gemini",research:"perplexity",data:"gemini",code:"ghcopilot",general:"gemini"},
+  microsoft: {writing:"copilot",research:"perplexity",data:"copilot",code:"ghcopilot",general:"copilot"},
+  code: {writing:"claude",research:"perplexity",data:"claude",code:"ghcopilot",general:"claude"},
+  mixed: {writing:"claude",research:"perplexity",data:"claude",code:"claude",general:"chatgpt"}
+};
+
+const toolDetails = {
+  chatgpt: {name:"ChatGPT", why:"Broadest ecosystem, strongest multimodal creative output (images, voice), and the smoothest onboarding if you're new to AI.", runner:"Runner-up: Claude if you want stronger long-form writing."},
+  claude: {name:"Claude", why:"Best for nuanced writing, long documents, and careful reasoning. Claude Code is also a top pick for dev work.", runner:"Runner-up: ChatGPT if you need heavy image/voice use."},
+  gemini: {name:"Gemini", why:"Native to Google Workspace — summarizes Gmail, writes in Docs, analyzes Sheets without leaving your tabs. Massive context windows.", runner:"Runner-up: ChatGPT if you're not a heavy Google user."},
+  copilot: {name:"Microsoft Copilot", why:"Lives inside Word, Excel, Outlook, Teams with your tenant data. The safest bet for M365-heavy companies.", runner:"Runner-up: Gemini if you're Google-first. Claude for deep writing."},
+  perplexity: {name:"Perplexity", why:"Answers with citations. Built for research, briefings, and anywhere you need receipts — not fluent drafting.", runner:"Pair with: Claude or ChatGPT to turn research into polished writing."},
+  ghcopilot: {name:"GitHub Copilot", why:"Autocomplete and in-editor chat inside VS Code, JetBrains, and more. Tight GitHub workflow integration.", runner:"Runner-up: Claude Code for deeper multi-file agentic work."}
+};
+
+let answers = [];
+let currentQ = 0;
+
+const elTitle = document.getElementById('q-title');
+const elSub = document.getElementById('q-sub');
+const elOpts = document.getElementById('q-options');
+const elCur = document.getElementById('q-cur');
+const elNext = document.getElementById('q-next');
+const elBack = document.getElementById('q-back');
+const elStage = document.getElementById('q-stage');
+const elResult = document.getElementById('q-result');
+
+function renderQuestion(){
+  const q = questions[currentQ];
+  elTitle.textContent = q.title;
+  elSub.textContent = q.sub;
+  elCur.textContent = currentQ + 1;
+  elOpts.innerHTML = '';
+  q.options.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.className = 'q-opt' + (answers[currentQ]===opt.value ? ' selected' : '');
+    btn.innerHTML = `<span class="dot"></span>${opt.label}`;
+    btn.addEventListener('click', ()=>{
+      answers[currentQ] = opt.value;
+      renderQuestion();
+    });
+    elOpts.appendChild(btn);
+  });
+  elBack.disabled = currentQ === 0;
+  elNext.disabled = !answers[currentQ];
+  elNext.textContent = currentQ === questions.length - 1 ? 'See result →' : 'Next →';
+}
+
+elNext.addEventListener('click', ()=>{
+  if (currentQ < questions.length - 1){
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+});
+elBack.addEventListener('click', ()=>{
+  if (currentQ > 0){
+    currentQ--;
+    renderQuestion();
+  }
+});
+
+function showResult(){
+  const [env, task, priv] = answers;
+  let pick = recommendations[env][task];
+  // Override for high-privacy, non-code writing tasks → lean toward enterprise platforms
+  if (priv === 'high' && task !== 'research'){
+    if (env === 'microsoft') pick = 'copilot';
+    else if (env === 'google') pick = 'gemini';
+  }
+  const rec = toolDetails[pick];
+  document.getElementById('result-name').textContent = rec.name;
+  document.getElementById('result-why').textContent = rec.why;
+  document.getElementById('result-runner').textContent = rec.runner;
+  elStage.style.display = 'none';
+  elResult.classList.add('show');
+}
+
+document.getElementById('q-restart').addEventListener('click', ()=>{
+  answers = [];
+  currentQ = 0;
+  elResult.classList.remove('show');
+  elStage.style.display = 'block';
+  renderQuestion();
+});
+
+renderQuestion();
+
+/* ====== USE CASES PLAYBOOK ====== */
+const usecases = [
+  {dept:'marketing', title:'Campaign copy at brand voice', short:'Draft headlines, social posts, emails that sound like you — not generic AI.', tool:'ChatGPT (custom GPT) or Claude', how:'Build a custom GPT or a Claude Project. Upload 10-20 pieces of existing brand-voice copy, your style guide, and a list of banned phrases. Prompt for first drafts, then edit.', save:'Cuts drafting time by ~60% on short-form copy.'},
+  {dept:'marketing', title:'SEO content briefs & outlines', short:'Turn a keyword into a ranked-structure outline with questions people actually ask.', tool:'Perplexity + Claude', how:'Use Perplexity to pull current SERP data + People Also Ask. Hand the sources to Claude to draft a structured brief with H2s, word count, and internal link ideas.', save:'Saves 1-2 hours per brief.'},
+  {dept:'marketing', title:'Repurpose one piece into ten', short:'Turn a blog post into a LinkedIn carousel, email, threads post, and short-form video script.', tool:'Claude or ChatGPT', how:'Paste source article. Prompt: "Produce [format] optimized for [channel] audience. Keep [X] key claims. Match this voice: [samples]." Iterate on tone.', save:'Gets a week of content from a single source.'},
+  {dept:'sales', title:'Pre-call prospect research', short:'Walk into every call with a sourced brief on funding, news, hires, and pain points.', tool:'Perplexity (Enterprise)', how:'Template: "Research {company}. Include: recent funding, leadership changes in last 12 months, public pain points in their category, three opening questions grounded in their press." Save as a Space.', save:'Turns an hour of research into 2 minutes.'},
+  {dept:'sales', title:'Call-to-CRM summaries', short:'Every call auto-summarized, action items assigned, synced into your CRM.', tool:'Fireflies / Gong / Otter + Zapier', how:'Enable auto-record on your calendar. Use Zapier/Make to pipe the summary + action items into Salesforce/HubSpot on the right contact record.', save:'Removes 30 min of post-call admin per rep per day.'},
+  {dept:'sales', title:'Objection-handling coach', short:'Paste an objection, get three researched rebuttals and follow-up questions.', tool:'Claude or ChatGPT', how:'Load a doc with your win/loss notes, common objections, and product differentiators as context. Role-play with the AI playing a skeptical buyer.', save:'Especially strong for ramp time of new reps.'},
+  {dept:'ops', title:'SOP drafts from a recording', short:'Turn a Loom walkthrough into a written, searchable SOP in minutes.', tool:'Gemini (multimodal) or Claude', how:'Upload the video/transcript. Prompt: "Write a step-by-step SOP in [format]. Include screenshots refs and known edge cases." Edit for accuracy.', save:'SOPs actually get written instead of living in someone\'s head.'},
+  {dept:'ops', title:'Vendor / contract comparison', short:'Drop in three vendor quotes; get a side-by-side you can actually defend.', tool:'Claude (long context)', how:'Upload all three PDFs. Prompt for a table of terms, pricing, SLAs, auto-renewals, and red flags. Cross-check each row with the source.', save:'Turns 3-4 hours of parsing into 20 minutes.'},
+  {dept:'ops', title:'Inbox-to-ticket triage', short:'Auto-classify incoming support/ops emails, draft initial responses for review.', tool:'M365 Copilot or Gemini + Zapier', how:'Rules watch for keywords → AI drafts a reply using your playbook → human approves before send. Always keep a human in the loop for anything customer-facing.', save:'Shaves response times dramatically; keeps tone consistent.'},
+  {dept:'hr', title:'Interview question sets', short:'Behavior-based questions tailored to the role, the level, and the competencies.', tool:'Claude or ChatGPT', how:'Provide the JD + the competency framework + the interview panel. Ask for 5 questions per competency, calibrated to level. Ask for follow-up probes.', save:'Better, more consistent hiring signal — fast.'},
+  {dept:'hr', title:'Policy & handbook drafting', short:'Draft a first-pass policy that reads like a human wrote it — then have legal review.', tool:'Claude', how:'Provide your existing tone guide, the relevant regulation summary (from Perplexity), and 2 sample policies you like. Claude writes the first draft.', save:'A policy that took months can go out for legal review in a week.'},
+  {dept:'hr', title:'Performance review starter drafts', short:'Managers get a structured draft based on their notes, not a blank page.', tool:'Claude (for nuance) or ChatGPT', how:'Manager pastes raw bullet notes and 1:1 log snippets. AI drafts the review in your company template. Manager edits and adds judgment. Never let AI ship an unread review.', save:'Removes "blank page paralysis" at review time.'},
+  {dept:'finance', title:'Excel formulas from plain English', short:'Describe what you want; get the formula, with an explanation of why.', tool:'M365 Copilot (Excel) or Gemini (Sheets)', how:'Use in-cell Copilot/Gemini. Prompt like: "Calculate compound growth from col B to col G accounting for mid-year contributions." Verify output with a test cell.', save:'Huge for non-financial leaders who need quick modeling.'},
+  {dept:'finance', title:'10-K / earnings deck synthesis', short:'Turn a 100-page 10-K into an investment thesis memo with sourced quotes.', tool:'Claude (long context) + Perplexity', how:'Upload the 10-K to Claude for internal synthesis. Use Perplexity for external context (analyst views, market data). Combine into memo.', save:'From days to hours; frees analysts for judgment calls.'},
+  {dept:'finance', title:'Expense / invoice categorization', short:'AI-classifies line items against your chart of accounts with outlier flags.', tool:'Ramp / Brex / Custom API', how:'These tools now ship AI categorization by default. For custom charts, fine-tune via API. Always keep a monthly human audit of flagged items.', save:'Monthly close compresses by days.'},
+  {dept:'dev', title:'In-editor autocomplete', short:'Next-line and whole-function suggestions as you type.', tool:'GitHub Copilot', how:'Install the extension in VS Code / JetBrains. Use meaningful function names and docstrings — Copilot rides on the context you give it.', save:'Especially strong for tests, glue code, and boilerplate.'},
+  {dept:'dev', title:'Multi-file refactor & feature work', short:'Delegate a scoped feature or refactor to an AI that can read your repo.', tool:'Claude Code or Cursor', how:'In terminal or IDE, give a tight spec and a branch. Review diffs carefully before merging. Good for greenfield features, cleanup work, migrations.', save:'Can compress a week of feature work into a day — with disciplined review.'},
+  {dept:'dev', title:'PR review assistant', short:'AI flags risky changes, missing tests, and style drift before a human reviews.', tool:'GitHub Copilot / Claude / CodeRabbit', how:'Turn on PR summarization in GitHub. Add a bot that flags regressions. Humans still own the final merge review.', save:'Reviewers focus on the 20% of PRs that really need eyes.'},
+  {dept:'exec', title:'Board deck prep', short:'Rough notes + last quarter\'s deck → a first-draft update with commentary.', tool:'Claude or Gemini', how:'Upload last quarter\'s deck + this quarter\'s KPI snapshot + your written commentary notes. AI drafts the narrative slides; you finalize.', save:'Frees exec time for the actual strategy conversation.'},
+  {dept:'exec', title:'Meeting intelligence', short:'Auto-summary of every exec meeting, searchable archive, decisions tracked.', tool:'Fireflies / Granola / Read.ai', how:'Enable recording on your leadership cadence. Tag decisions and owners. The searchable archive becomes your institutional memory.', save:'Ends the "wait, what did we decide last time?" loop.'},
+  {dept:'exec', title:'Strategic reading digests', short:'Daily briefing on your market, competitors, and named accounts.', tool:'Perplexity Spaces + custom prompts', how:'Set up a recurring Space that tracks your top 10 accounts + 5 competitors. Morning brief delivered to email / Slack.', save:'Replaces 30 min of tab-scrolling with a 5-minute read.'},
+];
+
+const deptLabels = {
+  marketing:'Marketing', sales:'Sales', ops:'Operations',
+  hr:'HR / People', finance:'Finance', dev:'Engineering', exec:'Exec / Leadership'
+};
+
+const grid = document.getElementById('usecase-grid');
+function renderUsecases(filter='all'){
+  grid.innerHTML = '';
+  usecases.filter(u=> filter==='all' || u.dept===filter).forEach(u=>{
+    const el = document.createElement('div');
+    el.className = 'usecase';
+    el.dataset.dept = u.dept;
+    el.innerHTML = `
+      <span class="uc-dept">${deptLabels[u.dept]}</span>
+      <h4>${u.title}</h4>
+      <p class="short">${u.short}</p>
+      <div class="details">
+        <div><strong>Recommended tool</strong><span class="tool-rec">→ ${u.tool}</span></div>
+        <div><strong>How to run it</strong>${u.how}</div>
+        <div><strong>What it saves</strong>${u.save}</div>
+      </div>
+      <span class="expand-hint">Tap to expand →</span>
+    `;
+    el.addEventListener('click', ()=> el.classList.toggle('open'));
+    grid.appendChild(el);
+  });
+}
+renderUsecases();
+
+const deptFilters = document.querySelectorAll('.dept-chip');
+deptFilters.forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    deptFilters.forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    renderUsecases(chip.dataset.filter);
+  });
+});
+
+/* ====== DISCLOSURE TEMPLATE GENERATOR ====== */
+const tplContext = document.getElementById('tpl-context');
+const tplLevel = document.getElementById('tpl-level');
+const tplTool = document.getElementById('tpl-tool');
+const tplAuthor = document.getElementById('tpl-author');
+const tplBody = document.getElementById('tpl-body');
+const tplCopy = document.getElementById('tpl-copy');
+
+function generateDisclosure(){
+  const ctx = tplContext.value;
+  const lvl = tplLevel.value;
+  const tool = tplTool.value.trim() || 'an AI assistant';
+  const author = tplAuthor.value.trim();
+  const byline = author ? ` All content was reviewed and finalized by ${author}.` : ' All content was reviewed and finalized by the named author.';
+
+  let core = '';
+  if (ctx === 'article'){
+    if (lvl==='light') core = `Light editing and ideation support was provided by ${tool}.`;
+    else if (lvl==='moderate') core = `Portions of this piece were drafted with the help of ${tool}.`;
+    else core = `An initial draft of this piece was generated by ${tool} and then edited.`;
+  }
+  if (ctx === 'report'){
+    if (lvl==='light') core = `${tool} was used for research synthesis and light editing in preparing this report.`;
+    else if (lvl==='moderate') core = `Sections of this report were drafted with ${tool} based on our source documents and analysis framework.`;
+    else core = `This report was largely drafted by ${tool} working from our source data and methodology.`;
+  }
+  if (ctx === 'image'){
+    if (lvl==='light') core = `Final assets were retouched using ${tool}. No composition was generated.`;
+    else if (lvl==='moderate') core = `Visual elements in this work were produced in part with ${tool} and finished by a human designer.`;
+    else core = `This image or video was generated by ${tool}. It does not depict a real event, place, or person.`;
+  }
+  if (ctx === 'email'){
+    if (lvl==='light') core = `I used ${tool} to tighten this note.`;
+    else if (lvl==='moderate') core = `I drafted this with ${tool} and edited for accuracy and tone.`;
+    else core = `This message was drafted by ${tool} from my notes and then reviewed before sending.`;
+  }
+  if (ctx === 'product'){
+    if (lvl==='light') core = `AI (${tool}) is used in limited, non-decisional ways inside this feature.`;
+    else if (lvl==='moderate') core = `This feature uses ${tool} to draft suggestions, which you approve before anything is finalized.`;
+    else core = `This feature is powered by ${tool}. Outputs are AI-generated and should be reviewed before use.`;
+  }
+  tplBody.textContent = core + byline;
+}
+[tplContext, tplLevel, tplTool, tplAuthor].forEach(el=>{
+  el.addEventListener('input', generateDisclosure);
+  el.addEventListener('change', generateDisclosure);
+});
+tplCopy.addEventListener('click', ()=>{
+  navigator.clipboard.writeText(tplBody.textContent).then(()=>{
+    tplCopy.classList.add('copied');
+    tplCopy.textContent = 'Copied ✓';
+    setTimeout(()=>{
+      tplCopy.classList.remove('copied');
+      tplCopy.textContent = 'Copy to clipboard';
+    }, 1800);
+  }).catch(()=>{
+    tplCopy.textContent = 'Copy failed — select & copy';
+  });
+});
+generateDisclosure();
+
+/* ====== SMOOTH SCROLL ACTIVE NAV ====== */
+const navLinks = document.querySelectorAll('.nav-links a');
+const sections = Array.from(navLinks).map(a=>document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY + 120;
+  let active = 0;
+  sections.forEach((s,i)=>{
+    if (s && s.offsetTop <= y) active = i;
+  });
+  navLinks.forEach((a,i)=> a.style.color = i===active ? 'var(--cobalt)' : '');
+});
+</script>
+</body>
+</html>
